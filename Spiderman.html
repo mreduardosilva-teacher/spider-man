@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man: Brand New Day — Trailer Breakdown Lesson</title>
+<style>
+  :root{
+    --navy:#1b2a4a;
+    --navy-light:#25396b;
+    --gold:#f4b400;
+    --bg:#f2f4f8;
+    --card:#ffffff;
+    --correct:#1e8e5a;
+    --correct-bg:#e6f7ee;
+    --wrong:#c0392b;
+    --wrong-bg:#fdecea;
+    --warn:#8a6d00;
+    --warn-bg:#fff8e1;
+    --text:#1e2433;
+    --muted:#5c6478;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  header{
+    background:var(--navy);
+    color:#fff;
+    padding:18px 20px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+  }
+  header h1{
+    margin:0 0 4px;
+    font-size:1.4rem;
+    letter-spacing:.5px;
+  }
+  header p{
+    margin:0;
+    color:var(--gold);
+    font-size:.9rem;
+    font-weight:600;
+  }
+  nav{
+    background:var(--navy-light);
+    display:flex;
+    overflow-x:auto;
+    white-space:nowrap;
+    padding:8px 10px;
+    gap:6px;
+    position:sticky;
+    top:72px;
+    z-index:99;
+  }
+  nav a{
+    color:#fff;
+    text-decoration:none;
+    font-size:.78rem;
+    padding:6px 10px;
+    border-radius:14px;
+    background:rgba(255,255,255,.08);
+    flex:0 0 auto;
+  }
+  nav a:hover{background:var(--gold);color:var(--navy);}
+  main{
+    max-width:880px;
+    margin:0 auto;
+    padding:16px;
+  }
+  section.mission{
+    background:var(--card);
+    border-radius:12px;
+    padding:20px 22px;
+    margin:18px 0;
+    box-shadow:0 1px 4px rgba(0,0,0,.08);
+    border-left:6px solid var(--gold);
+  }
+  section.mission h2{
+    margin-top:0;
+    color:var(--navy);
+    font-size:1.25rem;
+  }
+  .meta{
+    color:var(--muted);
+    font-size:.85rem;
+    font-weight:600;
+    margin-top:-6px;
+    margin-bottom:12px;
+  }
+  h3{color:var(--navy);font-size:1.05rem;margin-top:22px;}
+  .instructions{
+    background:var(--warn-bg);
+    border:1px solid #f1de9a;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:.9rem;
+    margin-bottom:14px;
+  }
+  .video-thumb-link{
+    display:block;
+    text-decoration:none;
+  }
+  .video-thumb-wrap{
+    position:relative;
+    border-radius:10px;
+    overflow:hidden;
+    background:#000;
+  }
+  .video-thumb-wrap img{
+    width:100%;
+    display:block;
+  }
+  .play-overlay{
+    position:absolute;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.35);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background .2s;
+  }
+  .video-thumb-link:hover .play-overlay{background:rgba(0,0,0,.15);}
+  .play-btn{
+    background:#ff0000;
+    color:#fff;
+    width:80px;
+    height:56px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    box-shadow:0 4px 12px rgba(0,0,0,.4);
+  }
+  .watch-caption{
+    text-align:center;
+    margin-top:10px;
+    font-weight:700;
+    color:var(--navy);
+    font-size:.95rem;
+  }
+  ul.discuss li, ol.discuss li{margin-bottom:8px;}
+  .quiz-block{
+    border:1px solid #e2e5ec;
+    border-radius:10px;
+    padding:14px 16px;
+    margin:14px 0;
+    background:#fafbfd;
+  }
+  .quiz-block p.q-text{font-weight:600;margin:0 0 8px;}
+  .quiz-block label{
+    display:block;
+    padding:6px 8px;
+    border-radius:6px;
+    cursor:pointer;
+  }
+  .quiz-block label:hover{background:#eef1f7;}
+  .quiz-block input[type=radio]{margin-right:8px;}
+  .check-btn{
+    margin-top:10px;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:9px 18px;
+    border-radius:20px;
+    font-weight:700;
+    font-size:.85rem;
+    cursor:pointer;
+    letter-spacing:.5px;
+  }
+  .check-btn:hover{background:var(--navy-light);}
+  .feedback{
+    margin-top:10px;
+    padding:8px 12px;
+    border-radius:8px;
+    font-size:.88rem;
+    font-weight:600;
+    display:none;
+  }
+  .feedback.correct{display:block;color:var(--correct);background:var(--correct-bg);border:1px solid #b7e4cb;}
+  .feedback.wrong{display:block;color:var(--wrong);background:var(--wrong-bg);border:1px solid #f3c1bb;}
+  .feedback.warn{display:block;color:var(--warn);background:var(--warn-bg);border:1px solid #f1de9a;}
+  .match-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:6px 0;
+    border-bottom:1px dashed #e2e5ec;
+    flex-wrap:wrap;
+  }
+  .match-row .expr{font-weight:600;min-width:180px;}
+  .match-row select{
+    padding:6px 8px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:.85rem;
+  }
+  .match-row .mark{
+    font-weight:800;
+    font-size:1rem;
+    min-width:24px;
+  }
+  .mark.correct{color:var(--correct);}
+  .mark.wrong{color:var(--wrong);}
+  .fill-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:6px 0;
+    flex-wrap:wrap;
+  }
+  .fill-row .sentence{flex:1;min-width:200px;font-size:.92rem;}
+  .fill-row input[type=text]{
+    padding:6px 8px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    width:120px;
+    font-size:.9rem;
+  }
+  .word-bank{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:10px 0 16px;
+  }
+  .word-bank span{
+    background:var(--gold);
+    color:var(--navy);
+    padding:4px 10px;
+    border-radius:14px;
+    font-size:.8rem;
+    font-weight:700;
+  }
+  .checklist label{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:#eef1f7;
+    padding:6px 10px;
+    border-radius:16px;
+    margin:4px 6px 4px 0;
+    font-size:.85rem;
+  }
+  textarea, input[type=text].note{
+    width:100%;
+    border:1px solid #ccc;
+    border-radius:8px;
+    padding:8px 10px;
+    font-family:inherit;
+    font-size:.9rem;
+    margin-top:6px;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+    font-size:.88rem;
+  }
+  table th, table td{
+    border:1px solid #e2e5ec;
+    padding:8px 10px;
+    text-align:left;
+  }
+  table th{background:var(--navy);color:#fff;}
+  .power-chunks tr:nth-child(even){background:#f7f8fb;}
+  .timer-badge{
+    display:inline-block;
+    background:var(--navy);
+    color:#fff;
+    padding:3px 12px;
+    border-radius:14px;
+    font-size:.75rem;
+    font-weight:700;
+    margin-left:8px;
+    vertical-align:middle;
+  }
+  .score-table td{text-align:center;}
+  .score-table input[type=number]{
+    width:60px;
+    padding:4px;
+    text-align:center;
+    border:1px solid #ccc;
+    border-radius:6px;
+  }
+  footer{
+    text-align:center;
+    padding:24px;
+    color:var(--muted);
+    font-size:.8rem;
+  }
+  @media (max-width:600px){
+    header h1{font-size:1.1rem;}
+    section.mission{padding:16px;}
+    .match-row .expr{min-width:140px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🕷️ SPIDER-MAN: BRAND NEW DAY — TRAILER BREAKDOWN</h1>
+  <p>90-Minute Listening &amp; Speaking Lesson • B1/B2 • Teens &amp; Adults</p>
+</header>
+
+<nav>
+  <a href="#video">🎬 Trailer</a>
+  <a href="#m1">M1 Warm-up</a>
+  <a href="#m2">M2 Predict</a>
+  <a href="#m3">M3 Gist</a>
+  <a href="#m4">M4 Detective</a>
+  <a href="#m5">M5 Forensics</a>
+  <a href="#m6">M6 Natural English</a>
+  <a href="#m7">M7 Movie Talk</a>
+  <a href="#m8">M8 Read Between</a>
+  <a href="#m9">M9 Retell</a>
+  <a href="#m10">M10 Your Turn</a>
+  <a href="#mfinal">Role-Play</a>
+  <a href="#m99">99-sec</a>
+  <a href="#mexit">Exit Ticket</a>
+</nav>
+
+<main>
+
+<section class="mission" id="video">
+  <h2>🎧 The Trailer</h2>
+  <div class="instructions">Don't try to catch every word. First understand <b>who, what, where and why</b>. Then listen for details. Music, pacing, quick cuts and tone of voice are part of the message too — trailers are designed to give clues without giving everything away.</div>
+
+  <a class="video-thumb-link" href="https://www.youtube.com/watch?v=8TZMtslA3UY" target="_blank" rel="noopener">
+    <div class="video-thumb-wrap">
+      <img src="https://img.youtube.com/vi/8TZMtslA3UY/hqdefault.jpg" alt="Video thumbnail">
+      <div class="play-overlay">
+        <div class="play-btn">▶</div>
+      </div>
+    </div>
+  </a>
+  <p class="watch-caption">▶ Click the image above to watch the trailer on YouTube (opens in a new tab)</p>
+</section>
+
+<!-- MISSION 1 -->
+<section class="mission" id="m1">
+  <h2>🟨 MISSION 1 — WARM-UP: THE WEB-SLINGER RETURNS <span class="timer-badge">10 min</span></h2>
+
+  <h3>A. The Spider-Man Fan Check</h3>
+  <div class="instructions">Discuss out loud with your teacher.</div>
+  <ol class="discuss">
+    <li>What do you already know about Spider-Man</li>
+    <li>What happened at the end of <i>Spider-Man: No Way Home</i>?</li>
+    <li>Why might Peter be living completely alone now?</li>
+    <li>Name three classic Spider-Man villains.</li>
+    <li>Why do superhero movie trailers usually reveal villains but hide plot twists?</li>
+    <li>What makes a trailer exciting even before you know the full story?</li>
+  </ol>
+
+  <h3>B. Before You Watch: New Words &amp; Expressions</h3>
+  <div class="instructions">Match each expression to its meaning, then click <b>CHECK ANSWERS</b>.</div>
+  <div id="m1b-block">
+    <div class="match-row" data-correct="C"><span class="expr">1. mutation</span>
+      <select><option value="">-- choose --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="mark"></span></div>
+    <div class="match-row" data-correct="D"><span class="expr">2. crime boss</span>
+      <select><option value="">-- choose --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="mark"></span></div>
+    <div class="match-row" data-correct="E"><span class="expr">3. secret identity</span>
+      <select><option value="">-- choose --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="mark"></span></div>
+    <div class="match-row" data-correct="F"><span class="expr">4. threat</span>
+      <select><option value="">-- choose --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="mark"></span></div>
+    <div class="match-row" data-correct="G"><span class="expr">5. to stabilize</span>
+      <select><option value="">-- choose --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="mark"></span></div>
+    <div class="match-row" data-correct="H"><span class="expr">6. to erase (oneself)</span>
+      <select><option value="">-- choose --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="mark"></span></div>
+    <div class="match-row" data-correct="B"><span class="expr">7. sacrifice</span>
+      <select><option value="">-- choose --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="mark"></span></div>
+    <div class="match-row" data-correct="A"><span class="expr">8. vulnerable</span>
+      <select><option value="">-- choose --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="mark"></span></div>
+  </div>
+  <p style="font-size:.82rem;color:var(--muted);margin-top:10px;">
+    A: easily hurt or affected by something &nbsp;•&nbsp; B: giving up something important for someone else's benefit &nbsp;•&nbsp; C: a biological change, often unexpected &nbsp;•&nbsp; D: a powerful leader of criminal activity<br>
+    E: a hidden true self, unknown to others &nbsp;•&nbsp; F: a danger or something that could cause harm &nbsp;•&nbsp; G: to make something steady or under control &nbsp;•&nbsp; H: to remove all traces/memory of yourself
+  </p>
+  <button class="check-btn" onclick="checkMatchingSet('m1b-block')">CHECK ANSWERS</button>
+  <div class="feedback" id="m1b-block-summary"></div>
+
+  <h3>C. Quick Fire 🔥</h3>
+  <div class="instructions">Complete orally with your teacher.</div>
+  <ul class="discuss">
+    <li>If I had superpowers, I would...</li>
+    <li>Being lonely can make a person...</li>
+    <li>A hero who sacrifices everything is...</li>
+    <li>If I had to erase myself from everyone's memory, I would feel...</li>
+  </ul>
+</section>
+
+<!-- MISSION 2 -->
+<section class="mission" id="m2">
+  <h2>🟦 MISSION 2 — PRE-LISTENING: WHAT'S IN STORE? <span class="timer-badge">10 min</span></h2>
+  <div class="instructions">Don't watch the trailer yet.</div>
+
+  <h3>A. The Situation</h3>
+  <p>Imagine a hero who chose to disappear from his friends' memories to protect them, and now lives completely alone.</p>
+  <ol class="discuss">
+    <li>How might this affect his mental state?</li>
+    <li>What are three consequences of total isolation?</li>
+    <li>Could his powers change or evolve because of stress/loneliness?</li>
+    <li>Who might he turn to for help?</li>
+    <li>Could old villains return with new motivations?</li>
+  </ol>
+
+  <h3>B. Which Ones Will You Hear?</h3>
+  <div class="checklist">
+    <label><input type="checkbox"> a new villain</label>
+    <label><input type="checkbox"> a wedding</label>
+    <label><input type="checkbox"> a physical transformation</label>
+    <label><input type="checkbox"> a scientist</label>
+    <label><input type="checkbox"> a crime boss</label>
+    <label><input type="checkbox"> a road trip</label>
+    <label><input type="checkbox"> an unlikely ally</label>
+    <label><input type="checkbox"> a mysterious character</label>
+  </div>
+  <p>Choose <b>three</b> and explain:</p>
+  <textarea rows="2" placeholder="I think we'll see something about ______ because..."></textarea>
+
+  <h3>C. Place Your Bet</h3>
+  <p>Why is Peter changing physically in this movie?</p>
+  <div class="quiz-block">
+    <label><input type="radio" name="m2c"> A. He is losing his powers completely.</label>
+    <label><input type="radio" name="m2c"> B. His spider DNA is mutating into something new and dangerous.</label>
+    <label><input type="radio" name="m2c"> C. It's just a costume change.</label>
+  </div>
+  <textarea rows="2" placeholder="Because: ..."></textarea>
+</section>
+
+<!-- MISSION 3 -->
+<section class="mission" id="m3">
+  <h2>🎬 MISSION 3 — FIRST WATCH: GET THE BIG PICTURE <span class="timer-badge">5 min</span></h2>
+  <div class="instructions">🎧 Watch once WITHOUT subtitles. Do not stop the video.</div>
+
+  <h3>Gist Check</h3>
+
+  <div class="quiz-block" id="m3-q1" data-correct="B" data-explanation="The trailer's central image is Peter as a solitary hero, cut off from the people he loves, protecting a city that has forgotten him.">
+    <p class="q-text">1. What is the main emotional situation for Peter?</p>
+    <label><input type="radio" name="m3-q1" value="A"> A. He is retiring from being Spider-Man.</label>
+    <label><input type="radio" name="m3-q1" value="B"> B. He lives isolated, unknown to the people he once loved.</label>
+    <label><input type="radio" name="m3-q1" value="C"> C. He is starting a new relationship.</label>
+    <label><input type="radio" name="m3-q1" value="D"> D. He has lost his powers completely.</label>
+    <button class="check-btn" onclick="checkMCQ('m3-q1')">CHECK ANSWER</button>
+    <div class="feedback" id="m3-q1-feedback"></div>
+  </div>
+
+  <div class="quiz-block" id="m3-q2" data-correct="C" data-explanation="Between the villains and the emotional isolation, the trailer hints at Peter's body/DNA changing — the 'Spider' mutation.">
+    <p class="q-text">2. What surprising physical hint appears in the trailer?</p>
+    <label><input type="radio" name="m3-q2" value="A"> A. Peter gets a new costume color.</label>
+    <label><input type="radio" name="m3-q2" value="B"> B. Peter loses his mask.</label>
+    <label><input type="radio" name="m3-q2" value="C"> C. Peter's body/DNA seems to be mutating.</label>
+    <label><input type="radio" name="m3-q2" value="D"> D. Peter becomes invisible.</label>
+    <button class="check-btn" onclick="checkMCQ('m3-q2')">CHECK ANSWER</button>
+    <div class="feedback" id="m3-q2-feedback"></div>
+  </div>
+
+  <div class="quiz-block" id="m3-q3" data-correct="C" data-explanation="The trailer blends heavy emotional weight (loneliness, sacrifice) with high-stakes action against multiple villains — tense but hopeful.">
+    <p class="q-text">3. What's the general mood?</p>
+    <label><input type="radio" name="m3-q3" value="A"> A. Light and purely comedic</label>
+    <label><input type="radio" name="m3-q3" value="B"> B. Calm and peaceful</label>
+    <label><input type="radio" name="m3-q3" value="C"> C. Emotionally heavy but action-packed</label>
+    <label><input type="radio" name="m3-q3" value="D"> D. Purely romantic</label>
+    <button class="check-btn" onclick="checkMCQ('m3-q3')">CHECK ANSWER</button>
+    <div class="feedback" id="m3-q3-feedback"></div>
+  </div>
+
+  <h3>One-Sentence Challenge</h3>
+  <p>Summarize what you understood:</p>
+  <textarea rows="2" placeholder="The trailer is basically about..."></textarea>
+</section>
+
+<!-- MISSION 4 -->
+<section class="mission" id="m4">
+  <h2>🔎 MISSION 4 — SECOND WATCH: DETECTIVE MODE <span class="timer-badge">10 min</span></h2>
+  <div class="instructions">Watch again. This time, listen for details.</div>
+
+  <h3>A. True or False?</h3>
+
+  <div class="quiz-block" id="m4a-q1" data-correct="true" data-explanation="Peter erased himself from his loved ones' memories, so he now watches them from a distance, like a ghost in their lives.">
+    <p class="q-text">1. Peter secretly watches MJ and Ned's lives from a distance.</p>
+    <label><input type="radio" name="m4a-q1" value="true"> True</label>
+    <label><input type="radio" name="m4a-q1" value="false"> False</label>
+    <button class="check-btn" onclick="checkMCQ('m4a-q1')">CHECK ANSWER</button>
+    <div class="feedback" id="m4a-q1-feedback"></div>
+  </div>
+
+  <div class="quiz-block" id="m4a-q2" data-correct="false" data-explanation="Dr. Banner/Hulk appears to help Peter, not fight against him — he seems to be trying to stabilize Peter's mutating DNA.">
+    <p class="q-text">2. Dr. Banner (Hulk) fights against Spider-Man in the trailer.</p>
+    <label><input type="radio" name="m4a-q2" value="true"> True</label>
+    <label><input type="radio" name="m4a-q2" value="false"> False</label>
+    <button class="check-btn" onclick="checkMCQ('m4a-q2')">CHECK ANSWER</button>
+    <div class="feedback" id="m4a-q2-feedback"></div>
+  </div>
+
+  <div class="quiz-block" id="m4a-q3" data-correct="true" data-explanation="The trailer features multiple villains: Scorpion, Tombstone, the Red Hand Gang, and hints at more.">
+    <p class="q-text">3. The trailer shows more than one villain/threat.</p>
+    <label><input type="radio" name="m4a-q3" value="true"> True</label>
+    <label><input type="radio" name="m4a-q3" value="false"> False</label>
+    <button class="check-btn" onclick="checkMCQ('m4a-q3')">CHECK ANSWER</button>
+    <div class="feedback" id="m4a-q3-feedback"></div>
+  </div>
+
+  <h3>B. Listen Closely</h3>
+
+  <div class="quiz-block" id="m4b-q4" data-correct="B" data-explanation="The narration mentions spiders having 'three life cycles' and shows Peter in a web cocoon — clues about a coming physical transformation.">
+    <p class="q-text">4. What does the narration about "three life cycles" suggest?</p>
+    <label><input type="radio" name="m4b-q4" value="A"> A. Peter will get married three times.</label>
+    <label><input type="radio" name="m4b-q4" value="B"> B. Peter's body may be about to transform.</label>
+    <label><input type="radio" name="m4b-q4" value="C"> C. There will be three sequels.</label>
+    <label><input type="radio" name="m4b-q4" value="D"> D. Nothing — it's just background noise.</label>
+    <button class="check-btn" onclick="checkMCQ('m4b-q4')">CHECK ANSWER</button>
+    <div class="feedback" id="m4b-q4-feedback"></div>
+  </div>
+
+  <div class="quiz-block" id="m4b-q5" data-correct="B" data-explanation="Even surrounded by danger, Peter insists on protecting people alone — that's the core of his character and the film's emotional conflict.">
+    <p class="q-text">5. What does Peter's behavior reveal about his character?</p>
+    <label><input type="radio" name="m4b-q5" value="A"> A. He wants to give up being a hero.</label>
+    <label><input type="radio" name="m4b-q5" value="B"> B. He feels responsible for protecting everyone, even alone.</label>
+    <label><input type="radio" name="m4b-q5" value="C"> C. He doesn't care about anyone anymore.</label>
+    <label><input type="radio" name="m4b-q5" value="D"> D. He wants revenge on his friends.</label>
+    <button class="check-btn" onclick="checkMCQ('m4b-q5')">CHECK ANSWER</button>
+    <div class="feedback" id="m4b-q5-feedback"></div>
+  </div>
+
+  <h3>C. Who Said / Appeared?</h3>
+  <p>While watching again, identify:</p>
+  <p>which character seems to be a new ally: <input type="text" class="note" style="width:200px;display:inline-block;"></p>
+  <p>which character seems the most dangerous: <input type="text" class="note" style="width:200px;display:inline-block;"></p>
+  <p>which character's identity is still a mystery: <input type="text" class="note" style="width:200px;display:inline-block;"></p>
+  <textarea rows="2" placeholder="Evidence: What did you see or hear that helped you decide?"></textarea>
+</section>
+
+<!-- MISSION 5 -->
+<section class="mission" id="m5">
+  <h2>🎧 MISSION 5 — LISTENING FORENSICS <span class="timer-badge">8 min</span></h2>
+  <div class="instructions">Instead of trying to transcribe every line, reconstruct the <b>meaning</b> of the exchange. Complete using the word bank. Two words are extra.</div>
+
+  <div class="word-bank">
+    <span>alone</span><span>danger</span><span>mutating</span><span>control</span><span>safe</span><span>trust</span><span>responsibility</span><span>Hulk</span><span>Spider-Man</span><span>excuse</span>
+  </div>
+
+  <div id="m5-block">
+    <div class="fill-row" data-correct="alone"><span class="sentence">1. Peter is now living entirely ______.</span><input type="text"><span class="mark"></span></div>
+    <div class="fill-row" data-correct="mutating"><span class="sentence">2. Something about his DNA seems to be ______.</span><input type="text"><span class="mark"></span></div>
+    <div class="fill-row" data-correct="danger"><span class="sentence">3. He says a lot of people might be in ______.</span><input type="text"><span class="mark"></span></div>
+    <div class="fill-row" data-correct="control"><span class="sentence">4. "We are faced with a danger that we can't ______."</span><input type="text"><span class="mark"></span></div>
+    <div class="fill-row" data-correct="Hulk"><span class="sentence">5. "No Banner. Only ______."</span><input type="text"><span class="mark"></span></div>
+    <div class="fill-row" data-correct="trust"><span class="sentence">6. "You just have to ______ me."</span><input type="text"><span class="mark"></span></div>
+    <div class="fill-row" data-correct="safe"><span class="sentence">7. "I promised you that I would keep you ______."</span><input type="text"><span class="mark"></span></div>
+    <div class="fill-row" data-correct="responsibility"><span class="sentence">8. Peter says living alone with the truth might be his ______.</span><input type="text"><span class="mark"></span></div>
+  </div>
+  <button class="check-btn" onclick="checkFillBlanks('m5-block')">CHECK ANSWERS</button>
+  <div class="feedback" id="m5-block-summary"></div>
+
+  <h3>Listening Reflection</h3>
+  <p>Which was hardest?</p>
+  <div class="checklist">
+    <label><input type="checkbox"> vocabulary</label>
+    <label><input type="checkbox"> speed of quick cuts</label>
+    <label><input type="checkbox"> music/sound effects covering dialogue</label>
+    <label><input type="checkbox"> different characters' voices</label>
+    <label><input type="checkbox"> understanding the emotional tone</label>
+  </div>
+  <textarea rows="2" placeholder="Explain why..."></textarea>
+</section>
+
+<!-- MISSION 6 -->
+<section class="mission" id="m6">
+  <h2>🗣️ MISSION 6 — NATURAL ENGLISH LAB <span class="timer-badge">8 min</span></h2>
+  <div class="instructions">Spoken English doesn't always sound like textbook English. Complete the sentences with the most natural chunk.</div>
+
+  <div class="quiz-block" id="m6-q1" data-correct="B" data-explanation="&quot;Faced with&quot; is the natural chunk used when confronting a serious challenge or danger.">
+    <p class="q-text">1. We are ______ a danger we can't control.</p>
+    <label><input type="radio" name="m6-q1" value="A"> A. facing to</label>
+    <label><input type="radio" name="m6-q1" value="B"> B. faced with</label>
+    <label><input type="radio" name="m6-q1" value="C"> C. face by</label>
+    <label><input type="radio" name="m6-q1" value="D"> D. facing on</label>
+    <button class="check-btn" onclick="checkMCQ('m6-q1')">CHECK ANSWER</button>
+    <div class="feedback" id="m6-q1-feedback"></div>
+  </div>
+
+  <div class="quiz-block" id="m6-q2" data-correct="A" data-explanation="&quot;Keep (someone) safe&quot; means to protect them from danger.">
+    <p class="q-text">2. I promised I would ______.</p>
+    <label><input type="radio" name="m6-q2" value="A"> A. keep you safe</label>
+    <label><input type="radio" name="m6-q2" value="B"> B. keep you save</label>
+    <label><input type="radio" name="m6-q2" value="C"> C. hold you safe</label>
+    <label><input type="radio" name="m6-q2" value="D"> D. make you safe</label>
+    <button class="check-btn" onclick="checkMCQ('m6-q2')">CHECK ANSWER</button>
+    <div class="feedback" id="m6-q2-feedback"></div>
+  </div>
+
+  <div class="quiz-block" id="m6-q3" data-correct="B" data-explanation="&quot;You just have to trust me&quot; is a natural, urgent way to ask for someone's confidence in a tense moment.">
+    <p class="q-text">3. You just have to ______ me.</p>
+    <label><input type="radio" name="m6-q3" value="A"> A. believe on</label>
+    <label><input type="radio" name="m6-q3" value="B"> B. trust</label>
+    <label><input type="radio" name="m6-q3" value="C"> C. faith</label>
+    <label><input type="radio" name="m6-q3" value="D"> D. confide</label>
+    <button class="check-btn" onclick="checkMCQ('m6-q3')">CHECK ANSWER</button>
+    <div class="feedback" id="m6-q3-feedback"></div>
+  </div>
+
+  <div class="quiz-block" id="m6-q4" data-correct="B" data-explanation="&quot;It's a brand new day&quot; is an idiom meaning a fresh start or new beginning.">
+    <p class="q-text">4. It's a brand new ______ for Peter Parker.</p>
+    <label><input type="radio" name="m6-q4" value="A"> A. life</label>
+    <label><input type="radio" name="m6-q4" value="B"> B. day</label>
+    <label><input type="radio" name="m6-q4" value="C"> C. start</label>
+    <label><input type="radio" name="m6-q4" value="D"> D. hero</label>
+    <button class="check-btn" onclick="checkMCQ('m6-q4')">CHECK ANSWER</button>
+    <div class="feedback" id="m6-q4-feedback"></div>
+  </div>
+
+  <div class="quiz-block" id="m6-q5" data-correct="C" data-explanation="&quot;Live alone with the truth&quot; is a natural, reflective phrase about carrying a heavy secret in isolation.">
+    <p class="q-text">5. Maybe that's my responsibility — to live alone ______ the truth.</p>
+    <label><input type="radio" name="m6-q5" value="A"> A. by</label>
+    <label><input type="radio" name="m6-q5" value="B"> B. for</label>
+    <label><input type="radio" name="m6-q5" value="C"> C. with</label>
+    <label><input type="radio" name="m6-q5" value="D"> D. in</label>
+    <button class="check-btn" onclick="checkMCQ('m6-q5')">CHECK ANSWER</button>
+    <div class="feedback" id="m6-q5-feedback"></div>
+  </div>
+
+  <h3>Say It Naturally</h3>
+  <p>Read these aloud, then again with cinematic, dramatic intonation:</p>
+  <ul class="discuss">
+    <li><b>You just have to trust me.</b></li>
+    <li><b>We are faced with a danger we can't control.</b></li>
+    <li><b>I promised you I would keep you safe.</b></li>
+    <li><b>It's a brand new day for Peter Parker.</b></li>
+    <li><b>I'm not just Peter Parker. I'm Spider-Man.</b></li>
+  </ul>
+
+  <h3>Shadowing Challenge 🎧</h3>
+  <p>Choose <b>one short, dramatic line</b> from the trailer. Listen → pause → repeat. Focus on: <b>rhythm → stress → intonation → emotion</b>. Repeat three times.</p>
+</section>
+
+<!-- MISSION 7 -->
+<section class="mission" id="m7">
+  <h2>🟪 MISSION 7 — MOVIE TALK: TRAILER LANGUAGE <span class="timer-badge">10 min</span></h2>
+
+  <h3>Power Chunks</h3>
+  <table class="power-chunks">
+    <tr><th>Expression</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><b>faced with</b></td><td>confronting a serious challenge</td><td>We're faced with a huge decision.</td></tr>
+    <tr><td><b>keep (someone) safe</b></td><td>protect from danger</td><td>The guard promised to keep us safe.</td></tr>
+    <tr><td><b>you just have to trust me</b></td><td>urgent request for confidence</td><td>I know it's risky — you just have to trust me.</td></tr>
+    <tr><td><b>a brand new day</b></td><td>idiom for a fresh start</td><td>After the storm, it felt like a brand new day.</td></tr>
+    <tr><td><b>live with the truth</b></td><td>accept and carry a difficult reality</td><td>He had to live with the truth about his past.</td></tr>
+    <tr><td><b>box office / opening weekend</b></td><td>movie industry terms for ticket sales</td><td>The film had a huge opening weekend.</td></tr>
+    <tr><td><b>No way!</b></td><td>strong surprise/disbelief</td><td>He's really back? No way!</td></tr>
+    <tr><td><b>That makes sense.</b></td><td>the explanation seems logical</td><td>He's mutating? That makes sense with the trailer clues.</td></tr>
+  </table>
+
+  <h3>Choose Your Response</h3>
+  <p>1. A friend tells you Spider-Man is turning into a giant spider creature.</p>
+  <textarea rows="1" placeholder="You: ..."></textarea>
+  <p>2. Someone asks if you're excited for this movie.</p>
+  <textarea rows="1" placeholder="You: ..."></textarea>
+  <p>3. A friend spoils the ending for you before you watch it.</p>
+  <textarea rows="1" placeholder="You: ..."></textarea>
+  <p>4. Someone says trailers reveal too much these days.</p>
+  <textarea rows="1" placeholder="You: ..."></textarea>
+
+  <h3>Make It Personal</h3>
+  <p>Create three original sentences using:</p>
+  <p><b>faced with</b></p><textarea rows="1"></textarea>
+  <p><b>keep (someone) safe</b></p><textarea rows="1"></textarea>
+  <p><b>a brand new day</b></p><textarea rows="1"></textarea>
+</section>
+
+<!-- MISSION 8 -->
+<section class="mission" id="m8">
+  <h2>🧠 MISSION 8 — READ BETWEEN THE LINES <span class="timer-badge">7 min</span></h2>
+  <div class="instructions">Now forget individual words. Think about <b>meaning, character and storytelling</b>.</div>
+  <ol class="discuss">
+    <li>Why might the filmmakers choose to show Peter's loneliness before showing action scenes?</li>
+    <li>What does the title "Brand New Day" suggest about Peter's arc in this film?</li>
+    <li>Why do trailers usually mix emotional moments with fast action cuts?</li>
+    <li>What effect does showing multiple villains at once have on the audience's expectations?</li>
+    <li>Why might the filmmakers keep one character's identity a secret in the trailer?</li>
+  </ol>
+  <h3>Evidence Challenge</h3>
+  <p style="color:var(--muted);">Don't answer only: "Because it's exciting." Use one of these frames:</p>
+  <ul class="discuss">
+    <li><b>I think ______ because...</b></li>
+    <li><b>The filmmakers probably want ______ because...</b></li>
+    <li><b>We can infer that ______ because...</b></li>
+  </ul>
+</section>
+
+<!-- MISSION 9 -->
+<section class="mission" id="m9">
+  <h2>🎙️ MISSION 9 — RETELL THE TRAILER <span class="timer-badge">7 min</span></h2>
+  <p>You have <b>60 seconds</b>. Retell the trailer using these five prompts:</p>
+  <p style="font-weight:700;color:var(--navy);">ALONE → MUTATION → VILLAINS → ALLIES → BRAND NEW DAY</p>
+  <p>Try to use:</p>
+  <div class="checklist">
+    <label><input type="checkbox"> faced with</label>
+    <label><input type="checkbox"> keep safe</label>
+    <label><input type="checkbox"> mutating</label>
+    <label><input type="checkbox"> trust</label>
+    <label><input type="checkbox"> because</label>
+  </div>
+  <h3>Level Up ⭐</h3>
+  <p>Retell it again in <b>30 seconds</b>. Which version was easier? Why?</p>
+  <textarea rows="2" placeholder="Your reflection..."></textarea>
+</section>
+
+<!-- MISSION 10 -->
+<section class="mission" id="m10">
+  <h2>💬 MISSION 10 — YOUR TURN <span class="timer-badge">7 min</span></h2>
+  <ol class="discuss">
+    <li>Do you enjoy superhero movies? Why or why not?</li>
+    <li>Would you sacrifice your relationships to protect the people you love, like Peter did?</li>
+    <li>Which villain from the trailer looks the most interesting to you?</li>
+    <li>Do you prefer trailers that reveal a lot, or trailers that keep the plot mysterious?</li>
+    <li>If you had a superpower that started changing/mutating, would that scare you or excite you?</li>
+    <li>Who would you want to help you if you were "faced with a danger you can't control" — Hulk or the Punisher? Why?</li>
+  </ol>
+</section>
+
+<!-- FINAL MISSION -->
+<section class="mission" id="mfinal">
+  <h2>🎭 FINAL MISSION — CONVINCE THE DIRECTOR <span class="timer-badge">8 min</span></h2>
+  <h3>ROLE-PLAY</h3>
+  <p><b>Situation:</b> You are a movie critic interviewing the director about the trailer's biggest mystery — is Peter really mutating?</p>
+  <p><b>Student:</b> Movie Critic &nbsp;&nbsp;|&nbsp;&nbsp; <b>Teacher:</b> Director</p>
+  <p>Your mission is to ask about the trailer and react to the answers naturally. You must use at least <b>three</b>:</p>
+  <ul class="discuss">
+    <li><b>With all due respect...</b></li>
+    <li><b>Can you confirm that...</b></li>
+    <li><b>I couldn't help but notice...</b></li>
+    <li><b>What can you tell us about...</b></li>
+    <li><b>I bet...</b></li>
+    <li><b>That makes sense, because...</b></li>
+  </ul>
+  <div class="instructions">
+    🚨 <b>PLOT TWIST</b>: Halfway through the interview, the director says: <i>"Actually, that's not exactly what happens in the film."</i> Don't stop. React naturally and keep the interview going!
+  </div>
+</section>
+
+<!-- 99 SECOND CHALLENGE -->
+<section class="mission" id="m99">
+  <h2>⏱️ THE 99-SECOND CHALLENGE</h2>
+  <p>You have exactly <b>99 seconds</b>. Talk about the trailer and include:</p>
+  <div class="checklist">
+    <label><input type="checkbox"> 3 new expressions</label>
+    <label><input type="checkbox"> 2 details from the trailer</label>
+    <label><input type="checkbox"> 1 opinion about a character</label>
+    <label><input type="checkbox"> 1 prediction about the movie</label>
+  </div>
+  <p>Try to keep talking without switching to Portuguese.</p>
+
+  <h3>SCORE</h3>
+  <table class="score-table">
+    <tr><th>Skill</th><th>⭐ (/5)</th></tr>
+    <tr><td>Fluency</td><td><input type="number" min="0" max="5"></td></tr>
+    <tr><td>Vocabulary</td><td><input type="number" min="0" max="5"></td></tr>
+    <tr><td>Listening Accuracy</td><td><input type="number" min="0" max="5"></td></tr>
+    <tr><td>Communication</td><td><input type="number" min="0" max="5"></td></tr>
+    <tr><td><b>TOTAL</b></td><td><b>/20</b></td></tr>
+  </table>
+</section>
+
+<!-- EXIT TICKET -->
+<section class="mission" id="mexit">
+  <h2>🚪 EXIT TICKET</h2>
+  <p><b>One expression I learned today:</b></p>
+  <textarea rows="1"></textarea>
+  <p><b>One thing I understand better about natural English:</b></p>
+  <textarea rows="1"></textarea>
+  <p><b>One expression I want to use again:</b></p>
+  <textarea rows="1"></textarea>
+</section>
+
+</main>
+
+<footer>Spider-Man: Brand New Day — Trailer Breakdown Lesson</footer>
+
+<script>
+function checkMCQ(qId){
+  const container = document.getElementById(qId);
+  const selected = container.querySelector('input[type=radio]:checked');
+  const feedback = document.getElementById(qId + '-feedback');
+  if(!selected){
+    feedback.textContent = 'Please choose an answer first.';
+    feedback.className = 'feedback warn';
+    return;
+  }
+  const correct = container.dataset.correct;
+  const explanation = container.dataset.explanation || '';
+  if(selected.value === correct){
+    feedback.innerHTML = '✓ Correct! ' + explanation;
+    feedback.className = 'feedback correct';
+  } else {
+    feedback.innerHTML = '✗ Try again. ' + explanation;
+    feedback.className = 'feedback wrong';
+  }
+}
+
+function checkMatchingSet(containerId){
+  const container = document.getElementById(containerId);
+  const rows = container.querySelectorAll('.match-row');
+  let allCorrect = true;
+  rows.forEach(row => {
+    const select = row.querySelector('select');
+    const mark = row.querySelector('.mark');
+    if(select.value === row.dataset.correct){
+      mark.textContent = '✓';
+      mark.className = 'mark correct';
+    } else {
+      mark.textContent = '✗';
+      mark.className = 'mark wrong';
+      allCorrect = false;
+    }
+  });
+  const summary = document.getElementById(containerId + '-summary');
+  summary.textContent = allCorrect
+    ? '✓ Correct! Great listening skills — all matches are right.'
+    : '✗ Try again. Check the ✗ marks above and adjust those answers.';
+  summary.className = 'feedback ' + (allCorrect ? 'correct' : 'wrong');
+}
+
+function checkFillBlanks(containerId){
+  const container = document.getElementById(containerId);
+  const rows = container.querySelectorAll('.fill-row');
+  let allCorrect = true;
+  rows.forEach(row => {
+    const input = row.querySelector('input');
+    const mark = row.querySelector('.mark');
+    const val = input.value.trim().toLowerCase();
+    const correct = row.dataset.correct.toLowerCase();
+    if(val === correct){
+      mark.textContent = '✓';
+      mark.className = 'mark correct';
+    } else {
+      mark.textContent = '✗ (answer: ' + row.dataset.correct + ')';
+      mark.className = 'mark wrong';
+      allCorrect = false;
+    }
+  });
+  const summary = document.getElementById(containerId + '-summary');
+  summary.textContent = allCorrect
+    ? '✓ Correct! You reconstructed the whole exchange perfectly.'
+    : '✗ Try again. A few words are missing or wrong — check the marks above.';
+  summary.className = 'feedback ' + (allCorrect ? 'correct' : 'wrong');
+}
+</script>
+
+</body>
+</html>
